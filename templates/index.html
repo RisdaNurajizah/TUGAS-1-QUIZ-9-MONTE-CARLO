@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Water Quality – Monte Carlo Simulation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="wrap">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <h1>Water Quality Monte Carlo Simulation</h1>
+            <p class="subtitle">
+                Prediksi kualitas air menggunakan simulasi Monte Carlo
+            </p>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- FORM CARD -->
+            <section class="card">
+                <h2>Jalankan Simulasi</h2>
+
+                {% if error %}
+                <p style="color:#ff7b72">{{ error }}</p>
+                {% endif %}
+
+                <form method="post">
+
+                    <!-- PARAMETER -->
+                    <label for="param">Pilih Parameter</label>
+                    <select name="param" id="param" required>
+                        {% for p in params %}
+                        <option value="{{ p }}">{{ p }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <!-- N SIMULATION -->
+                    <label for="n_sim">Jumlah Simulasi (N)</label>
+                    <input type="number" id="n_sim" name="n_sim" value="10000" min="100" step="100" required>
+
+                    <!-- SAMPLE SIZE -->
+                    <label for="sample_size">
+                        Sample Size per Simulasi
+                        <span style="color:#8b949e">(untuk parameter numerik)</span>
+                    </label>
+                    <input type="number" id="sample_size" name="sample_size" value="1" min="1">
+
+                    <button type="submit">Run Simulation</button>
+                </form>
+            </section>
+
+            <!-- INFO CARD -->
+            <section class="card">
+                <h3>Informasi</h3>
+                <ul style="color:#8b949e; font-size:14px; line-height:1.6">
+                    <li>Dataset: <b>Water Potability (Kaggle)</b></li>
+                    <li>Monte Carlo dengan random sampling</li>
+                    <li>Potability: 0 = Tidak Layak, 1 = Layak</li>
+                    <li>Output: Mean & Confidence Interval 95%</li>
+                </ul>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            Pemodelan & Simulasi — Monte Carlo Method
+        </footer>
+
+    </div>
+</body>
+
+</html>

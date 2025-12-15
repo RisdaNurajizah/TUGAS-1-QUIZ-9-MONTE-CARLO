@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Simulation Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <h1>Simulation Result</h1>
+            <p class="subtitle">Parameter: {{ param }} | N = {{ n_sim }}</p>
+        </header>
+
+        <main class="main">
+            <section class="card">
+
+                {% if type == 'potability' %}
+                <h2>Probabilitas Air Layak Minum</h2>
+                <div class="big">{{ prob }} %</div>
+                <p>Confidence Interval 95%:</p>
+                <p><strong>{{ low }}% – {{ high }}%</strong></p>
+
+                {% endif %}
+
+                {% if type == 'numeric' %}
+                <h2>Prediksi Parameter: {{ param }}</h2>
+                <p>Mean (Monte Carlo): <strong>{{ mean }}</strong></p>
+                <p>Confidence Interval 95%:</p>
+                <p><strong>[{{ low }}, {{ high }}]</strong></p>
+                <p>Sample size per simulasi: {{ sample_size }}</p>
+                {% endif %}
+
+            </section>
+
+            <section class="card">
+                <h3>Distribusi Hasil Simulasi</h3>
+                <canvas id="distChart"></canvas>
+            </section>
+
+            <a class="back" href="{{ url_for('index') }}">← Kembali</a>
+        </main>
+
+        <footer class="footer">
+            Monte Carlo Simulation — Water Quality
+        </footer>
+    </div>
+
+    <script>
+        const data = JSON.parse(`{{ distribution | safe }}`);
+
+        const ctx = document.getElementById('distChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.slice(0, 40).map((_, i) => i + 1),
+                datasets: [{
+                    label: 'Simulation Distribution',
+                    data: data.slice(0, 40)
+                }]
+            }
+        });
+    </script>
+
+</body>
+
+</html>

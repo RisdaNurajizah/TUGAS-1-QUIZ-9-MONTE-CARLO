@@ -1,0 +1,132 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body {
+    background: radial-gradient(circle at top, #1b0f2f, #0a0215);
+    color: #f2e9ff;
+    min-height: 100vh;
+}
+
+/* WRAPPER */
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* HEADER */
+.topbar {
+    margin-bottom: 40px;
+}
+
+.topbar h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #e9d5ff;
+}
+
+.subtitle {
+    color: #c4b5fd;
+    font-size: 15px;
+}
+
+/* MAIN GRID */
+.main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+/* CARD */
+.card {
+    background: linear-gradient(180deg, #1e1233, #12081f);
+    border: 1px solid #3b2166;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #e9d5ff;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #ddd6fe;
+}
+
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+label {
+    font-size: 14px;
+    color: #ddd6fe;
+}
+
+select,
+input {
+    background: #0f0520;
+    border: 1px solid #4c1d95;
+    color: #f5f3ff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+select:focus,
+input:focus {
+    outline: none;
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 2px rgba(167, 139, 250, .25);
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #c4b5fd;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 26px;
+    }
+}
